@@ -2,9 +2,13 @@ import "@/global.css"
 import { Text, View } from "react-native";
 import {Link} from "expo-router";
 
+import {SafeAreaView as RNSafeAreaView} from "react-native-safe-area-context";
+import { styled } from "nativewind";
+const SafeAreaView = styled(RNSafeAreaView);
+
 export default function App() {
     return (
-        <View className="flex-1 items-center justify-center bg-background">
+        <SafeAreaView className="flex-1 items-center justify-center bg-background p-5">
             <Text className="text-xl font-bold text-blue-400">
                 Welcome to Nativewind!
             </Text>
@@ -15,10 +19,10 @@ export default function App() {
             <Link href="/(auth)/sign-in" className="absolute mt-45 mr-20 rounded bg-success text-white p-2">Sign in</Link>
             <Link href="/(auth)/sign-up" className="absolute mt-45 ml-20 rounded bg-destructive text-white p-2">Sign up</Link>
 
-            <Link href="/subscriptions/spotify" className="absolute mt-80">Spotify Subscription</Link>
+            <Link href="/app/subscriptions/spotify" className="absolute mt-80">Spotify Subscription</Link>
             <Link href={{pathname: "/subscriptions/[id]", params: {id:"claude"}}} className="absolute mt-90" >Claude Max Subscription</Link>
             <Link href="/(tabs)/settings" className="absolue mt-70">Settings</Link>
-        </View>
+        </SafeAreaView>
     );
 }
 
